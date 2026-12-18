@@ -1,0 +1,17 @@
+{
+  "name": "BlancaNieves",
+  "short_name": "BlancaNieves",
+  "description": "Espejos, dominios y puertos de un servidor.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#151A2D",
+  "theme_color": "#FF4D79",
+  "icons": [
+    { "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
