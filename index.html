@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF4D79">
+<meta name="description" content="BlancaNieves: espejos, dominios y puertos de un servidor.">
+<link rel="manifest" href="manifiesto.webmanifest">
+<link rel="icon" href="iconos/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="iconos/favicon.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BlancaNieves">
+<title>BlancaNieves</title>
+<style>
+  :root{
+    --rosa:#FF4D79; --rosa-suave:#FF8FAB; --lavanda:#C084FC; --dorado:#FCD34D;
+    --crema:#F5E6EA; --menta:#6EE7B7; --malva:#C4A3B1; --gris:#64748B;
+    --fondo:#151A2D; --caja:#1D2238; --borde:#2C3352;
+    --radio:16px; --ancho:min(100% - 24px, 620px);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; padding:16px 0 calc(20px + env(safe-area-inset-bottom));
+    background:radial-gradient(1200px 500px at 50% -120px,#26305a 0%,var(--fondo) 60%);
+    color:var(--crema); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+    -webkit-text-size-adjust:100%;
+  }
+  .caja{width:var(--ancho); background:var(--caja); border:1px solid var(--borde);
+        border-radius:var(--radio); padding:14px}
+  .cabecera{border-color:var(--rosa); text-align:center}
+  .cabecera h1{margin:0; font-size:clamp(14px,4.4vw,18px); letter-spacing:.34em;
+               color:var(--dorado); font-weight:700}
+  .cabecera h1 .flor{color:var(--rosa); letter-spacing:0}
+  .cabecera h1 .ver{color:var(--rosa-suave); letter-spacing:.12em; font-size:.78em; white-space:nowrap}
+  .cabecera p{margin:6px 0 0; color:var(--lavanda); font-style:italic;
+              font-size:clamp(12px,3.4vw,14px)}
+  .cabecera .firma{margin-top:2px; color:var(--malva); font-style:normal;
+                   letter-spacing:.1em; font-size:12px}
+  .firma-pie{margin:2px 0 0; color:var(--malva); font-size:11px; letter-spacing:.1em; text-align:center}
+  h2{margin:0 0 8px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dorado)}
+  .datos{border-color:var(--lavanda)}
+  dl{display:grid; grid-template-columns:88px 1fr; gap:4px 10px; margin:0; font-size:14px}
+  dt{color:var(--lavanda); letter-spacing:.06em; font-size:12px; align-self:center}
+  dd{margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .menta{color:var(--menta)}
+  form{display:flex; gap:8px; width:var(--ancho)}
+  input{flex:1; min-width:0; padding:14px; font-size:16px; border-radius:12px; color:var(--crema);
+        background:#11152a; border:1px solid var(--borde); outline:none}
+  input:focus{border-color:var(--lavanda); box-shadow:0 0 0 3px #c084fc33}
+  button{font:inherit; border:0; border-radius:12px; padding:12px 16px; cursor:pointer;
+         color:#211018; background:var(--rosa); font-weight:700; min-height:48px}
+  button:active{transform:translateY(1px)}
+  button.suave{background:transparent; color:var(--crema); border:1px solid var(--borde); font-weight:600}
+  button[disabled]{opacity:.55}
+  .barra{display:flex; align-items:center; gap:8px; color:var(--lavanda)}
+  .barra .trazo{flex:1; font-family:ui-monospace,monospace; color:var(--rosa-suave); white-space:nowrap; overflow:hidden}
+  .barra b{color:var(--dorado)}
+  ol{list-style:none; margin:0; padding:0}
+  li{display:grid; grid-template-columns:52px 1fr auto; gap:10px; align-items:center;
+     padding:9px 0; border-bottom:1px solid #ffffff10}
+  li:last-child{border-bottom:0}
+  .num{color:var(--dorado); font-variant-numeric:tabular-nums; font-size:13px}
+  .dom{overflow-wrap:anywhere}
+  .pts{font-variant-numeric:tabular-nums; color:var(--gris); font-size:13px}
+  .pts.alto{color:var(--dorado)} .pts.medio{color:var(--menta)}
+  .vacio{text-align:center; color:var(--malva); padding:10px 0}
+  .vacio .flor{font-size:22px; display:block; margin-bottom:4px}
+  .pie{display:flex; gap:8px}
+  .pie button{flex:1}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .aviso{color:var(--menta); font-size:13px; text-align:center; min-height:18px}
+  .malva{border-color:var(--malva)}
+  @media (prefers-reduced-motion:no-preference){
+    .girar{display:inline-block; animation:giro 2.4s ease-in-out infinite}
+    @keyframes giro{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(180deg)}}
+  }
+</style>
+</head>
+<body>
+  <div class="caja cabecera">
+    <h1><span class="flor girar">✿</span> B L A N C A N I E V E S <span class="flor girar">✿</span> <span class="ver">v 6.9</span></h1>
+    <p class="firma">✧ el espejo encantado ✧</p>
+    <p id="frase">Espejito, espejito… ¿qué espejo vive hoy?</p>
+  </div>
+
+  <form id="buscador" autocomplete="off">
+    <input id="entrada" name="entrada" inputmode="url" enterkeyhint="search"
+           placeholder="servidor.com:8080" aria-label="Dominio, URL o IP">
+    <button type="submit" id="ir">Ver</button>
+  </form>
+
+  <div class="caja" id="cargando" hidden>
+    <div class="barra"><span class="girar">✧</span><span class="trazo" id="trazo"></span><b id="porcentaje">0%</b></div>
+    <p id="etapa" style="margin:8px 0 0;font-size:13px;color:var(--crema)">Consultando el espejo…</p>
+  </div>
+
+  <main id="resultado"></main>
+  <p class="aviso" id="aviso" role="status"></p>
+  <p class="firma-pie">✿ B L A N C A N I E V E S · v 6.9 · By: ⎚-⎚ Graff ✿</p>
+
+<script>
+const frases = [
+  "El espejo guardó silencio… 0 reflejos hoy",
+  "Ni una manzana fresca en este reino",
+  "Solo niebla en el cristal… prueba otro dominio",
+];
+const etapas = ["Consultando el DNS…", "Mirando el entorno…", "Preguntando a las fuentes…",
+                "Comprobando quién sigue vivo…", "Deshojando flores…"];
+const trazos = ["✧ ──────── ✿", "─ ✧ ─────── ✿", "── ✧ ────── ✿", "─── ✧ ───── ✿",
+                "──── ✧ ──── ✿", "───── ✧ ─── ✿"];
+
+const $ = (id) => document.getElementById(id);
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service_worker.js").catch(() => {});
+}
+const escapar = (t) => String(t ?? "").replace(/[&<>"']/g, (c) =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let reloj, paso = 0;
+
+function animar(){
+  clearInterval(reloj); paso = 0;
+  $("cargando").hidden = false;
+  $("resultado").innerHTML = "";
+  const tic = () => {
+    paso = Math.min(92, paso + 4 + Math.random() * 5);
+    $("trazo").textContent = trazos[Math.floor(paso / 16) % trazos.length];
+    $("porcentaje").textContent = Math.round(paso) + "%";
+    $("etapa").textContent = etapas[Math.min(etapas.length - 1, Math.floor(paso / 20))];
+  };
+  tic(); reloj = setInterval(tic, 260);
+}
+
+function fila(etiqueta, valor, clase = ""){
+  return `<dt>${etiqueta}</dt><dd class="${clase}" title="${escapar(valor)}">${escapar(valor)}</dd>`;
+}
+
+function pintar(datos){
+  clearInterval(reloj);
+  $("cargando").hidden = true;
+  if (datos.error){
+    $("frase").textContent = "El espejo no encontró ese reino…";
+    $("resultado").innerHTML = `<div class="caja malva vacio"><span class="flor">🥀</span>${escapar(datos.error)}</div>`;
+    return;
+  }
+  const hay = datos.espejos.length > 0;
+  $("frase").textContent = hay ? "¡Habemus espejo! Las manzanas más frescas arriba"
+                               : frases[Math.floor(Math.random() * frases.length)];
+  const lista = hay
+    ? `<ol>${datos.espejos.map((e) => `
+        <li>
+          <span class="num">[${String(e.orden).padStart(3, "0")}]</span>
+          <span class="dom">${e.puntos >= 45 ? "🍎" : e.puntos >= 20 ? "🍏" : "🥀"} ${escapar(e.dominio)}
+            <small style="color:var(--gris)">${escapar(e.fecha)}</small></span>
+          <span class="pts ${e.puntos >= 45 ? "alto" : e.puntos >= 20 ? "medio" : ""}">${e.puntos}</span>
+        </li>`).join("")}</ol>`
+    : `<div class="vacio"><span class="flor">🥀</span>Ningún espejo respondió al llamado…
+         <br><small>Prueba con otro dominio o puerto</small></div>`;
+  $("resultado").innerHTML = `
+    <div class="caja datos">
+      <h2>El servidor</h2>
+      <dl>
+        ${fila("HOST", `${datos.host}:${datos.puerto ?? ""}`)}
+        ${fila("IP", `${datos.ip} · ${datos.bandera} ${datos.ciudad}`)}
+        ${fila("ISP", datos.isp)}
+        ${fila("WHOIS", datos.whois || "sin datos")}
+        ${fila("PUERTOS", datos.puertos.join(", ") || "sin puertos abiertos", "menta")}
+        ${fila("FUENTES", datos.fuentes)}
+      </dl>
+    </div>
+    <div class="caja ${hay ? "" : "malva"}">
+      <h2>🍎 Espejos encontrados · ${datos.espejos.length}</h2>
+      ${lista}
+      ${hay ? `<div class="pie" style="margin-top:12px">
+        <button class="suave" id="copiar">Copiar lista</button>
+      </div>` : ""}
+    </div>`;
+  if (hay) $("copiar").onclick = () => copiar(datos.texto);
+}
+
+async function copiar(texto){
+  const aviso = $("aviso");
+  try{
+    if (navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(texto);
+    } else {
+      const area = document.createElement("textarea");
+      area.value = texto; area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.append(area); area.select();
+      document.execCommand("copy"); area.remove();
+    }
+    aviso.textContent = "Lista copiada ✿";
+  }catch{
+    aviso.textContent = "No se pudo copiar; mantén pulsado el texto";
+  }
+  setTimeout(() => { aviso.textContent = ""; }, 2600);
+}
+
+$("buscador").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const entrada = $("entrada").value.trim();
+  if (!entrada) return;
+  $("ir").disabled = true; animar();
+  try{
+    const respuesta = await fetch("/api/analizar", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({entrada}),
+    });
+    pintar(await respuesta.json());
+  }catch{
+    pintar({error: "No hay servidor. ¿Sigue abierta la terminal?"});
+  }finally{
+    $("ir").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
